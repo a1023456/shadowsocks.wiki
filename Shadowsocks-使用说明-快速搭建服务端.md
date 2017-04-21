@@ -174,7 +174,7 @@ To run in the background:
 设置开机启动
 在终端输入
 
-    vi /etc/rc.local，
+    vi /etc/rc.local
 
 把里面最后的带有ssserver的一大段默认的代码删除掉，
 再把
