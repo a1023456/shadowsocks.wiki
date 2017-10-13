@@ -187,3 +187,42 @@ To run in the background:
 [Encryption]:        https://github.com/shadowsocks/shadowsocks/wiki/Encryption
 [TCP_FASTOPEN]:      https://github.com/shadowsocks/shadowsocks/wiki/TCP-Fast-Open
 
+
+
+centos 7 创建开机启动方式：
+
+	vi /usr/lib/systemd/system/shadowsocks.service
+
+	[Unit]
+	Description=shadowsocks
+	After=this is a shadowsocks service
+
+	[Service]
+	Type=forking
+	PIDFile=/run/shadowsocks.pid
+	ExecStart=/usr/bin/ssserver -c /etc/shadowsocks.json -d start
+	ExecReload=/usr/bin/ssserver -c /etc/shadowsocks.json -d restart
+	ExecStop=/usr/bin/ssserver -c /etc/shadowsocks.json -d stop
+	PrivateTmp=true
+
+	[Install]
+	WantedBy=multi-user.target
+
+启动开机启动服务
+	systemctl enable shadowsocks
+
+启动ss服务
+	systemctl start shadowsocks
+
+重启ss服务
+	systemctl restart shadowsocks
+
+停止ss服务
+	systemctl stop shadowsocks
+
+关闭开机启动服务：
+	systemctl disable shadowsocks
+
+
+
+
