@@ -189,6 +189,7 @@ To run in the background:
 
 
 
+
 centos 7 创建开机启动方式：
 
 	vi /usr/lib/systemd/system/shadowsocks.service
@@ -209,20 +210,21 @@ centos 7 创建开机启动方式：
 	WantedBy=multi-user.target
 
 启动开机启动服务
+
 	systemctl enable shadowsocks
 
 启动ss服务
+
 	systemctl start shadowsocks
 
 重启ss服务
+
 	systemctl restart shadowsocks
 
 停止ss服务
+
 	systemctl stop shadowsocks
 
 关闭开机启动服务：
+
 	systemctl disable shadowsocks
-
-
-
-
