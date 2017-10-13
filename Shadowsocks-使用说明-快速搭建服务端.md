@@ -184,19 +184,24 @@ To run in the background:
 加进去，
 按wq保存退出。
 
+设置开机启动文件执行权限：
+
+	chmod +x /etc/rc.d/rc.local
+
+
 [Encryption]:        https://github.com/shadowsocks/shadowsocks/wiki/Encryption
 [TCP_FASTOPEN]:      https://github.com/shadowsocks/shadowsocks/wiki/TCP-Fast-Open
 
 
 
 
-centos 7 创建开机启动方式：
+
+centos 7 创建开机启动方式： （还有问题，勿用）
 
 	vi /usr/lib/systemd/system/shadowsocks.service
 
 	[Unit]
 	Description=shadowsocks
-	After=this is a shadowsocks service
 
 	[Service]
 	Type=forking
@@ -209,22 +214,30 @@ centos 7 创建开机启动方式：
 	[Install]
 	WantedBy=multi-user.target
 
+更新一下systemctl缓存：
+
+	systemctl daemon-reload
+
 启动开机启动服务
 
-	systemctl enable shadowsocks
+	systemctl enable shadowsocks.service
+
+	systemctl --global enable shadowsocks.service
 
 启动ss服务
 
-	systemctl start shadowsocks
+	systemctl start shadowsocks.service
 
 重启ss服务
 
-	systemctl restart shadowsocks
+	systemctl restart shadowsocks.service
 
 停止ss服务
 
-	systemctl stop shadowsocks
+	systemctl stop shadowsocks.service
 
 关闭开机启动服务：
 
-	systemctl disable shadowsocks
+	systemctl disable shadowsocks.service
+
+	systemctl is-enable shadowsocks.service 
