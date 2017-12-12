@@ -39,6 +39,10 @@ Windows:
 
     sudo less /var/log/shadowsocks.log
 
+实时检查日志：
+
+    tail -f /var/log/shadowsocks.log
+
 用 `-h` 查看所有参数。你也可以使用 [配置文件] 进行配置。
 
 服务器搭建
