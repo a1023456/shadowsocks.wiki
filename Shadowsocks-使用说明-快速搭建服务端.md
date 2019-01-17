@@ -125,7 +125,7 @@ Create a config file `/etc/shadowsocks.json`.
 Example:
 
     {
-        "server":"my_server_ip",
+        "server":"0.0.0.0",
         "server_port":8388,
         "local_address": "127.0.0.1",
         "local_port":1080,
@@ -138,7 +138,7 @@ Example:
 多用户密码 Example:
 
     {
-      "server":"my_server_ip",
+      "server":"0.0.0.0",
       "local_address": "127.0.0.1",
       "local_port":1080,
       "port_password": {
@@ -205,16 +205,16 @@ centos 7 创建开机启动方式： （还有问题，勿用）
 	vi /usr/lib/systemd/system/shadowsocks.service
 
 	[Unit]
-	Description=shadowsocks
-
+	Description=Shadowsocks Server
+	After=network.target firewalld.service
+	
 	[Service]
-	Type=forking
-	PIDFile=/run/shadowsocks.pid
 	ExecStart=/usr/bin/ssserver -c /etc/shadowsocks.json -d start
 	ExecReload=/usr/bin/ssserver -c /etc/shadowsocks.json -d restart
 	ExecStop=/usr/bin/ssserver -c /etc/shadowsocks.json -d stop
+	Restart=on-abort
 	PrivateTmp=true
-
+	
 	[Install]
 	WantedBy=multi-user.target
 
