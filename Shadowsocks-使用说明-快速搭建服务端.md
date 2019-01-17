@@ -209,9 +209,7 @@ centos 7 创建开机启动方式： （还有问题，勿用）
 	After=network.target firewalld.service
 	
 	[Service]
-	ExecStart=/usr/bin/ssserver -c /etc/shadowsocks.json -d start
-	ExecReload=/usr/bin/ssserver -c /etc/shadowsocks.json -d restart
-	ExecStop=/usr/bin/ssserver -c /etc/shadowsocks.json -d stop
+	ExecStart=/usr/bin/ssserver -c /etc/shadowsocks.json
 	Restart=on-abort
 	PrivateTmp=true
 	
