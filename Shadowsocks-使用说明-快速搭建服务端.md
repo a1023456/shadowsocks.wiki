@@ -244,7 +244,9 @@ centos 7 创建开机启动方式： （还有问题，勿用）
 
 	systemctl disable shadowsocks.service
 
-	systemctl is-enable shadowsocks.service 
+查看是否设置成功开机启动：
+
+	systemctl is-enabled shadowsocks.service 
 
 Centos 7 防火墙放行：根据端口修改8388位置就行
 
