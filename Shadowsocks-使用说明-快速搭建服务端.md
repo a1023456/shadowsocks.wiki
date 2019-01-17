@@ -250,6 +250,10 @@ centos 7 创建开机启动方式： （还有问题，勿用）
 
 	journalctl -u shadowsocks.service
 
+查看实时日志：
+
+	journalctl -u shadowsocks.service
+
 Centos 7 防火墙放行：根据端口修改8388位置就行
 
 	firewall-cmd --zone=public --add-port=8388/tcp --permanent
